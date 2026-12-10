@@ -40,7 +40,11 @@
     ],
     "roles": [
       "owner",
-      "vip"
-    ]
+      "admin",
+      "vip",
+      "mod",
+      "verified"
+    ],
+    "plus": true
   }
 ]
