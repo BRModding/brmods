@@ -33,6 +33,7 @@ function update() {
   $('#mode').textContent = original ? `editing @${original.name}` : 'new page';
   if (session) { $('#save-state').textContent = dirty() ? 'Unsaved changes' : ''; $('#save-state').className = 'save-state'; }
   const c = clean(page);
+  $('#plus-note').hidden = !!c.plus; $('#plus-have').hidden = !c.plus || !!session?.admin;
   applyTheme($('#preview-wrap'), c);
   $('#preview').innerHTML = renderProfile(c, { preview: true });
   clearTimeout(previewTimer); previewTimer = setTimeout(() => hydrateFiles($('#preview'), c), 500);
