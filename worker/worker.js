@@ -129,7 +129,7 @@ function checkName(name) {
   if (RESERVED.has(n) || RESERVED.has(n.split('.')[0]) || /\.(html?|js|json|css|png|jpe?g|webp|gif|svg|ico|txt|xml|dll|zip|apk)$/.test(n))
     fail(400, 'That name is reserved.');
 }
-// what a page owner may set; roles / plus / css only change through the admin key
+// what a page owner may set; roles and Plus only change through the admin key
 function cleanPage(input, existing, admin) {
   const out = {
     name: existing?.name || input.name,
@@ -147,7 +147,8 @@ function cleanPage(input, existing, admin) {
   const roles = (Array.isArray(src.roles) ? src.roles : []).map((r) => String(r).toLowerCase()).filter((r) => ROLES.includes(r));
   if (roles.length) out.roles = [...new Set(roles)];
   if (src.plus) out.plus = true;
-  const css = admin ? clip(input.css, 20000) : existing?.css;
+  // anyone with Plus can set their own CSS; the admin can set it for any Plus page
+  const css = clip(input.css, 20000).replace(/<\/?style/gi, '');
   if (out.plus && css) out.css = css;
   for (const k of ['display', 'emoji', 'avatar', 'bio']) if (!out[k]) delete out[k];
   return out;

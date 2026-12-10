@@ -29,7 +29,6 @@
         <p class="muted" style="margin:6px 0">Roles</p>
         <div id="admin-roles" style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:12px"></div>
         <label class="switch"><input type="checkbox" id="admin-plus"> Plus</label>
-        <label class="field">Custom CSS (Plus only) <textarea class="input mono" id="admin-css" rows="4" spellcheck="false" placeholder=".pf-link { border-radius: 0 }"></textarea></label>
         <div class="row2" style="align-items:end">
           <label class="field">Set a new password for this page <input class="input" id="admin-pw" type="password" autocomplete="new-password" placeholder="8+ characters"></label>
           <button class="btn-ghost" id="admin-pw-go" style="padding:11px 14px;margin-bottom:14px">Set password</button>
@@ -85,7 +84,11 @@
       <div class="swatches" id="swatches" style="margin-top:14px"></div>
       <label class="field" style="margin-top:14px">Custom accent <input type="color" data-k="accent" style="width:60px;height:36px;border:0;background:none"></label>
       <p class="muted" id="plus-note" style="font-size:14px;margin:0">Want custom CSS and a Plus badge? <a href="./#plans">Get Plus</a>.</p>
-      <p class="muted" id="plus-have" style="font-size:14px;margin:0" hidden>✓ This page has <span class="plus">PLUS</span>. Custom CSS is added by the site admin.</p>
+      <div id="css-box" hidden>
+        <label class="field" style="margin-top:6px"><span>Custom CSS <span class="plus">PLUS</span></span>
+          <textarea class="input mono" data-k="css" rows="6" spellcheck="false" maxlength="20000" placeholder=".pf-link { border-radius: 0; }&#10;.pf-head h1 { font-size: 40px; }"></textarea></label>
+        <p class="muted" style="font-size:13px;margin:-6px 0 0">Shows on your real page after you save (not in the preview here). Handy classes: <code>.pf-head</code>, <code>.pf-avatar</code>, <code>.pf-link</code>, <code>.pf-file</code>, <code>.badge</code>, <code>.gate</code>.</p>
+      </div>
     </div>
 
     <div class="panel" id="save-panel" hidden>

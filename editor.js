@@ -1,7 +1,7 @@
 // Page maker: build a page in the browser, then copy it into pages.json on GitHub.
 const ACCENTS = ['#ff7a45', '#ffd166', '#7bdff2', '#b388ff', '#5ee6a0', '#ff5d8f', '#f3f1ea', '#3d8bff'];
 const DRAFT = 'bands:draft';
-const blank = () => ({ name: '', display: '', emoji: '', avatar: '', bio: '', accent: '#ff7a45', theme: 'ink',
+const blank = () => ({ name: '', display: '', emoji: '', avatar: '', bio: '', css: '', accent: '#ff7a45', theme: 'ink',
   links: [{ title: '', url: '' }], files: [], unlock: { url: '', label: '' } });
 let page, original = null, pages = [], site = {}, session = null;
 
@@ -16,8 +16,8 @@ function clean(p) {
     files: p.files.map((f) => ({ name: f.name.trim(), url: safeUrl(f.url) })).filter((f) => f.url),
     unlock: { url: safeUrl(p.unlock?.url), label: (p.unlock?.label || '').trim() },
   };
-  const perks = session?.admin ? p : original; // only the admin changes roles / Plus / CSS
-  if (perks?.plus) { out.plus = true; if (perks.css) out.css = perks.css; }
+  const perks = session?.admin ? p : original; // only the admin changes roles and Plus
+  if (perks?.plus) { out.plus = true; const css = String(p.css || '').trim(); if (css) out.css = css; } // Plus pages write their own CSS
   if (perks?.roles?.length) out.roles = [...perks.roles];
   for (const k of ['display', 'emoji', 'avatar', 'bio']) if (!out[k]) delete out[k];
   if (!out.unlock.url) delete out.unlock;
@@ -33,7 +33,7 @@ function update() {
   $('#mode').textContent = original ? `editing @${original.name}` : 'new page';
   if (session) { $('#save-state').textContent = dirty() ? 'Unsaved changes' : ''; $('#save-state').className = 'save-state'; }
   const c = clean(page);
-  $('#plus-note').hidden = !!c.plus; $('#plus-have').hidden = !c.plus || !!session?.admin;
+  $('#plus-note').hidden = !!c.plus; $('#css-box').hidden = !c.plus;
   applyTheme($('#preview-wrap'), c);
   $('#preview').innerHTML = renderProfile(c, { preview: true });
   clearTimeout(previewTimer); previewTimer = setTimeout(() => hydrateFiles($('#preview'), c), 500);
@@ -165,12 +165,10 @@ function renderAdmin() {
   $('#admin-roles').innerHTML = Object.entries(ROLE_NAMES).map(([k, v]) =>
     `<label class="switch" style="margin:0"><input type="checkbox" value="${k}" ${roles.includes(k) ? 'checked' : ''}> ${v}</label>`).join('');
   $('#admin-plus').checked = !!page.plus;
-  $('#admin-css').value = page.css || '';
   $('#admin-pw').closest('.row2').hidden = !original;
 }
 $('#admin-roles').addEventListener('change', () => { page.roles = $$('#admin-roles input:checked').map((i) => i.value); update(); });
 $('#admin-plus').onchange = () => { page.plus = $('#admin-plus').checked; update(); };
-$('#admin-css').oninput = () => { page.css = $('#admin-css').value; update(); };
 $('#admin-pick').onchange = () => {
   if (dirty() && !confirm('You have unsaved changes. Switch pages anyway?')) { fillPicker(original?.name); return; }
   const n = $('#admin-pick').value;
