@@ -15,11 +15,29 @@
     <a href="pages.html">All pages</a>
     <a class="hide-sm" href="./#plans">Plus</a>
     <a class="hide-sm" data-discord href="#" target="_blank" rel="noopener">Discord</a>
+    <a id="nav-login" href="login.html">Log in</a>
     <a class="btn-sm" href="editor.html">Make a page</a>
   </nav>
 </div></header>
 <main class="wrap dash">
   <div>
+    <div class="panel" id="admin-panel" hidden>
+      <h2>Admin <span class="badge role-owner">👑</span></h2>
+      <p class="muted">Pick any page to edit, or start a new one. Changes save straight to pages.json.</p>
+      <label class="field">Page <select class="input" id="admin-pick"></select></label>
+      <div id="admin-extra">
+        <p class="muted" style="margin:6px 0">Roles</p>
+        <div id="admin-roles" style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:12px"></div>
+        <label class="switch"><input type="checkbox" id="admin-plus"> Plus</label>
+        <label class="field">Custom CSS (Plus only) <textarea class="input mono" id="admin-css" rows="4" spellcheck="false" placeholder=".pf-link { border-radius: 0 }"></textarea></label>
+        <div class="row2" style="align-items:end">
+          <label class="field">Set a new password for this page <input class="input" id="admin-pw" type="password" autocomplete="new-password" placeholder="8+ characters"></label>
+          <button class="btn-ghost" id="admin-pw-go" style="padding:11px 14px;margin-bottom:14px">Set password</button>
+        </div>
+      </div>
+      <button class="btn-ghost" id="admin-logout">Log out of admin</button>
+    </div>
+
     <div class="panel">
       <h2>Profile <span class="save-state" id="mode"></span></h2>
       <p class="muted">Your link will be <span class="mono" id="url-preview"></span></p>
@@ -69,8 +87,33 @@
       <p class="muted" style="font-size:14px;margin:0">Want custom CSS and a Plus badge? <a href="./#plans">Get Plus</a>.</p>
     </div>
 
+    <div class="panel" id="save-panel" hidden>
+      <h2>Save</h2>
+      <p class="muted" id="save-note">Changes go live about a minute after you save.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button class="btn" id="save-btn">Save my page</button>
+        <a class="btn-ghost" id="view-btn" target="_blank" style="padding:12px 16px">View page ↗</a>
+        <span class="save-state" id="save-state" style="margin-left:4px"></span>
+      </div>
+    </div>
+
+    <div class="panel" id="account-panel" hidden>
+      <h2>Account</h2>
+      <p class="muted">Logged in as <b id="acct-name"></b>.</p>
+      <div class="row2">
+        <label class="field">Current password <input class="input" id="pw-old" type="password" autocomplete="current-password"></label>
+        <label class="field">New password <input class="input" id="pw-new" type="password" autocomplete="new-password" placeholder="8+ characters"></label>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn-ghost" id="pw-go" style="padding:10px 14px">Change password</button>
+        <button class="btn-ghost" id="logout" style="padding:10px 14px">Log out</button>
+        <button class="btn-ghost" id="del-page" style="padding:10px 14px;color:#ff6b81;border-color:#ff6b81">Delete my page</button>
+      </div>
+    </div>
+
     <div class="panel" id="publish">
       <h2>Publish</h2>
+      <p class="muted" id="login-hint" hidden>Have a password? <a href="login.html">Log in</a> and save with one click instead.</p>
       <ol class="muted" style="padding-left:20px;display:grid;gap:8px;margin:0 0 16px">
         <li>Click <b>Copy updated pages.json</b>. It includes every existing page plus yours.</li>
         <li>Click <b>Open pages.json on GitHub</b>, select everything in the file, and paste.</li>

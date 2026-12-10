@@ -1,0 +1,16 @@
+# Only needed if you deploy with the Wrangler CLI instead of the Cloudflare dashboard.
+name = "brmods-api"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+REPO = "BRModding/brmods"
+BRANCH = "main"
+ALLOWED_ORIGINS = "https://brmods.lol"
+SIGNUPS = "open"
+
+[[kv_namespaces]]
+binding = "ACCOUNTS"
+id = "PASTE_YOUR_KV_NAMESPACE_ID_HERE"
+
+# Secrets (run once each):  npx wrangler secret put GITHUB_TOKEN | SESSION_SECRET | ADMIN_KEY

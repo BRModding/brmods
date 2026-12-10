@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0e0d12">
+<!-- Works out the site's base path (e.g. /testghchgdhdgf/ on GitHub Pages) so links work at any depth. -->
+<script>!function(){var h=location.hostname,s=location.pathname.split('/')[1]||'';window.BASE=/\.github\.io$/.test(h)&&s&&!/\.html$/.test(s)?'/'+s+'/':'/';document.write('<base href="'+BASE+'">')}()</script>
+<link rel="icon" href="assets/avatar.webp" type="image/webp"><link rel="stylesheet" href="style.css">
+<title>Log in · BR Mods</title>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="./"><span class="logo-mark"><i></i><i></i><i></i></span><span data-site>BR Mods</span></a>
+  <nav class="nav-links">
+    <a href="pages.html">All pages</a>
+    <a class="hide-sm" href="./#plans">Plus</a>
+    <a class="hide-sm" data-discord href="#" target="_blank" rel="noopener">Discord</a>
+    <a id="nav-login" href="login.html">Log in</a>
+    <a class="btn-sm" href="editor.html">Make a page</a>
+  </nav>
+</div></header>
+<main class="auth">
+  <form class="card" id="form">
+    <h1 id="h">Welcome back</h1>
+    <p class="muted" id="sub" style="margin:0">Log in to edit your page.</p>
+    <div class="tabs"><a href="#login" data-tab="login">Log in</a><a href="#signup" data-tab="signup">Sign up</a><a href="#admin" data-tab="admin">Admin</a></div>
+    <div id="off" class="empty" hidden>Logins aren’t switched on for this site yet. You can still make a page with the <a href="editor.html">page maker</a>.</div>
+    <div id="fields">
+      <label class="field" data-show="login signup">Page name
+        <input class="input mono" name="name" autocomplete="username" maxlength="24" spellcheck="false">
+      </label>
+      <label class="field" data-show="login signup">Password
+        <input class="input" name="password" type="password" autocomplete="current-password">
+      </label>
+      <label class="field" data-show="admin">Admin key
+        <input class="input" name="key" type="password" autocomplete="off">
+      </label>
+      <p class="muted" data-show="signup" style="font-size:13px;margin:-4px 0 10px">Your page name becomes your link. By signing up you agree to the <a href="rules.html">rules</a>.</p>
+      <p class="muted" data-show="login" style="font-size:13px;margin:-4px 0 10px">Already have a page but no password? Ask the site owner to set one for you.</p>
+      <div class="err" id="err" aria-live="polite"></div>
+      <button class="btn" style="width:100%" id="go">Log in</button>
+    </div>
+  </form>
+</main>
+<script src="common.js"></script>
+<script>
+  const f = $('#form');
+  const COPY = {
+    login: ['Welcome back', 'Log in to edit your page.', 'Log in'],
+    signup: ['Claim your page', 'Pick a name and a password. You can edit everything after.', 'Create my page'],
+    admin: ['Admin', 'Edit any page, give roles and Plus, and set passwords.', 'Log in as admin'],
+  };
+  let tab = 'login';
+  function show(t) {
+    tab = COPY[t] ? t : 'login';
+    $$('.tabs a').forEach((a) => a.classList.toggle('on', a.dataset.tab === tab));
+    $$('[data-show]').forEach((el) => (el.hidden = !el.dataset.show.split(' ').includes(tab)));
+    [$('#h').textContent, $('#sub').textContent, $('#go').textContent] = COPY[tab];
+    f.password.autocomplete = tab === 'signup' ? 'new-password' : 'current-password';
+    $('#err').textContent = '';
+    (tab === 'admin' ? f.key : f.name.value ? f.password : f.name).focus();
+  }
+  window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+  const want = new URLSearchParams(location.search).get('name');
+  if (want) f.name.value = want;
+  show(location.hash.slice(1) || 'login');
+  getSite().then((s) => { if (!s.api) { $('#off').hidden = false; $('#fields').hidden = true; } });
+  f.name.addEventListener('input', () => (f.name.value = f.name.value.replace(/[^a-z0-9_.-]/gi, '')));
+
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    $('#err').textContent = ''; $('#go').disabled = true;
+    try {
+      if (tab === 'admin') {
+        const r = await callApi('/admin-login', { key: f.key.value });
+        setSession({ token: r.token, admin: true, name: null });
+        location.href = 'editor.html';
+      } else {
+        const name = f.name.value.trim(), password = f.password.value;
+        if (!name || !password) throw new Error('Enter your page name and password.');
+        if (tab === 'signup' && password.length < 8) throw new Error('Passwords need at least 8 characters.');
+        const r = await callApi(tab === 'signup' ? '/signup' : '/login', { name, password });
+        setSession({ token: r.token, name: r.name, admin: false });
+        location.href = 'editor.html?name=' + encodeURIComponent(r.name) + (tab === 'signup' ? '&new=1' : '');
+      }
+    } catch (err) { $('#err').textContent = err.message; $('#go').disabled = false; }
+  });
+</script>
+</body>
+</html>

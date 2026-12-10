@@ -77,6 +77,25 @@ async function assetInfo(url) {
   return a ? { size: a.size, downloads: a.download_count } : null;
 }
 
+// ---- logins (via the accounts API set as "api" in site.json) ----
+const SESSION_KEY = 'bands:session';
+function getSession() { try { return JSON.parse(localStorage.getItem(SESSION_KEY)) || null; } catch { return null; } }
+function setSession(s) { try { s ? localStorage.setItem(SESSION_KEY, JSON.stringify(s)) : localStorage.removeItem(SESSION_KEY); } catch {} }
+async function callApi(path, body = {}) {
+  const site = await getSite();
+  if (!site.api) throw new Error('Logins aren’t switched on for this site yet.');
+  const s = getSession();
+  let r;
+  try {
+    r = await fetch(site.api.replace(/\/+$/, '') + path, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: s?.token, ...body }) });
+  } catch { throw new Error('Couldn’t reach the login server. Check your connection and try again.'); }
+  const d = await r.json().catch(() => ({}));
+  if (r.status === 401 && s && path !== '/login' && path !== '/admin-login') setSession(null);
+  if (!r.ok) throw Object.assign(new Error(d.error || `Request failed (${r.status})`), { status: r.status });
+  return d;
+}
+
 // ---- profile rendering (used by the public page and the editor preview) ----
 function linkIcon(url) {
   let h = ''; try { h = new URL(url).hostname.replace(/^www\./, ''); } catch {}
@@ -165,4 +184,7 @@ getSite().then((s) => {
   $$('[data-discord]').forEach((e) => { if (s.discord) e.href = s.discord; else e.remove(); });
   $$('[data-repo]').forEach((e) => { if (s.repo) e.href = 'https://github.com/' + s.repo; });
   const yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
+  const nl = $('#nav-login'), ses = getSession();
+  if (nl && !s.api) nl.remove();
+  else if (nl && ses) { nl.textContent = ses.admin ? 'Admin' : '@' + ses.name; nl.href = 'editor.html' + (ses.name ? '?name=' + encodeURIComponent(ses.name) : ''); }
 });
