@@ -1,15 +1,19 @@
 // BR Mods accounts API — a Cloudflare Worker.
 // Holds page passwords and saves page edits into pages.json on GitHub.
-//
-// Bindings (set in the Cloudflare dashboard, see worker/README.md):
-//   ACCOUNTS        KV namespace       stores { salt, hash, ver } per page name
-//   GITHUB_TOKEN    secret             fine-grained token: Contents read/write on the site repo
-//   SESSION_SECRET  secret             any long random string; signs login tokens
-//   ADMIN_KEY       secret             your admin password (edit any page, roles, Plus, reset passwords)
-//   REPO            variable           e.g. BRModding/brmods
-//   BRANCH          variable           default: main
-//   ALLOWED_ORIGINS variable           e.g. https://brmods.lol  (comma-separated)
-//   SIGNUPS         variable           "open" (default) or "closed"
+
+// ---------- settings (already filled in for brmods.lol) ----------
+const CONFIG = {
+  REPO: 'BRModding/brmods',               // the GitHub repo that holds pages.json
+  BRANCH: 'main',
+  ALLOWED_ORIGINS: ['https://brmods.lol'], // websites allowed to use this API
+  SIGNUPS: 'open',                         // 'open' or 'closed'
+};
+// Only three things go in the Worker's Settings in Cloudflare (never put them in this file;
+// the repo is public, so anyone could read them):
+//   ACCOUNTS      Bindings → KV namespace   where passwords are stored
+//   GITHUB_TOKEN  Variables → Secret        your github_pat_… token
+//   ADMIN_KEY     Variables → Secret        your admin password
+// Any setting above can still be overridden with a Text variable of the same name.
 
 const NAME_RE = /^[a-z0-9_.-]{2,24}$/i;
 const RESERVED = new Set(['index', 'editor', 'pages', 'rules', 'login', 'admin', 'profile', 'common', 'style', 'site',
@@ -242,8 +246,21 @@ async function route(req, env, ip) {
   fail(404, 'Not found');
 }
 
+function withConfig(raw) {
+  const env = { ...raw };
+  env.REPO ||= CONFIG.REPO;
+  env.BRANCH ||= CONFIG.BRANCH;
+  env.SIGNUPS ||= CONFIG.SIGNUPS;
+  env.ALLOWED_ORIGINS ||= CONFIG.ALLOWED_ORIGINS.join(',');
+  // logins are signed with a key made from ADMIN_KEY unless SESSION_SECRET is set;
+  // changing ADMIN_KEY just logs everyone out (passwords are not affected)
+  env.SESSION_SECRET ||= raw.ADMIN_KEY ? 'brmods-session:' + raw.ADMIN_KEY : '';
+  return env;
+}
+
 export default {
-  async fetch(req, env) {
+  async fetch(req, rawEnv) {
+    const env = withConfig(rawEnv);
     const origin = req.headers.get('Origin') || '';
     const allowed = String(env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
     const cors = {
@@ -255,8 +272,8 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     const json = (status, obj) => new Response(JSON.stringify(obj), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
     if (origin && allowed.length && !allowed.includes(origin)) return json(403, { error: 'This site isn’t allowed to use the API.' });
-    for (const k of ['ACCOUNTS', 'GITHUB_TOKEN', 'SESSION_SECRET', 'REPO'])
-      if (!env[k]) return json(500, { error: `The API isn’t set up yet: ${k} is missing.` });
+    for (const k of ['ACCOUNTS', 'GITHUB_TOKEN', 'ADMIN_KEY'])
+      if (!env[k]) return json(500, { error: `The API isn’t set up yet: ${k} is missing in the Worker’s Settings.` });
     try {
       return json(200, await route(req, env, req.headers.get('CF-Connecting-IP') || 'unknown'));
     } catch (e) {

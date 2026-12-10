@@ -16,32 +16,19 @@ Setup takes about 10 minutes and only has to be done once.
 3. Go to **Workers & Pages → Create → Create Worker**, name it `brmods-api`, and click **Deploy**.
 4. Click **Edit code**, delete everything, paste in all of `worker/worker.js`, and click **Deploy**.
 
-## 3. Set its settings
-In the Worker, open **Settings**:
+## 3. Add three settings
+The repo, the website address and the sign-up setting are already in the code. Only these go in the Worker's **Settings**, because they must stay secret and the repo is public:
 
-**Bindings → Add → KV namespace:** set the variable name to `ACCOUNTS` and pick `brmods-accounts`.
-
-**Variables and Secrets → Add:**
-
-| Name | Type | Value |
+| Where | Name | Value |
 |---|---|---|
-| `GITHUB_TOKEN` | Secret | the token from step 1 |
-| `SESSION_SECRET` | Secret | any long random text, e.g. mash the keyboard for 40+ characters |
-| `ADMIN_KEY` | Secret | your admin password (make it strong) |
-| `REPO` | Text | `BRModding/brmods` |
-| `ALLOWED_ORIGINS` | Text | `https://brmods.lol` |
-| `SIGNUPS` | Text | `open` (or `closed` to stop new sign-ups) |
+| Bindings → KV namespace | `ACCOUNTS` | `brmods-accounts` |
+| Variables and Secrets → **Secret** | `GITHUB_TOKEN` | the token from step 1 |
+| Variables and Secrets → **Secret** | `ADMIN_KEY` | your admin password (make it strong) |
 
-Click **Deploy**. Then copy the Worker's address, which looks like `https://brmods-api.YOURNAME.workers.dev`.
+Click **Deploy**.
 
 ## 4. Point the site at it
-In this repo, edit `site.json` and fill in `"api"`:
-
-```json
-"api": "https://brmods-api.YOURNAME.workers.dev"
-```
-
-Commit the change. About a minute later, **Log in** appears in the site's menu.
+`site.json` already has `"api": "https://brmods-api.brteam020.workers.dev"`. If your Worker's address is ever different, change it there.
 
 ## 5. Set your own password
 1. Go to **brmods.lol/login.html** → **Admin** tab, and log in with your `ADMIN_KEY`.
