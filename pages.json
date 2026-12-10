@@ -1,0 +1,42 @@
+[
+  {
+    "name": "brmodding",
+    "display": "BR Modding",
+    "avatar": "https://brmods.lol/assets/avatar.webp",
+    "bio": "Gorilla Tag mods for Quest players · no cheats",
+    "accent": "#ff7a45",
+    "theme": "ink",
+    "files": [
+      {
+        "name": "Gorilla Craft v1.1.2 (PC)",
+        "url": "https://github.com/BRModding/questmods/blob/main/GorillaCraft.dll"
+      },
+      {
+        "name": "Gorilla Shirt v2.4.10 (PC)",
+        "url": "https://github.com/BRModding/questmods/blob/main/GorillaShirts.dll"
+      },
+      {
+        "name": "Seralyth v5.0.4 (Quest)",
+        "url": "https://gofile.io/d/4kxnrdvY"
+      },
+      {
+        "name": "Sandbox v1.0.0 (Quest)",
+        "url": "https://gofile.io/d/2CassBAv"
+      },
+      {
+        "name": "Gorilla Tag Contagion v1.0.0 (PC)",
+        "url": "https://gofile.io/d/Qw63Ovy5"
+      },
+      {
+        "name": "Metulas v3.0.0 (Quest)",
+        "url": "https://gofile.io/d/Bk1PM9Yx"
+      }
+    ],
+    "links": [
+      {
+        "title": "GitHub",
+        "url": "https://github.com/BRModding"
+      }
+    ]
+  }
+]
