@@ -33,7 +33,8 @@ function update() {
   $('#mode').textContent = original ? `editing @${original.name}` : 'new page';
   if (session) { $('#save-state').textContent = dirty() ? 'Unsaved changes' : ''; $('#save-state').className = 'save-state'; }
   const c = clean(page);
-  $('#plus-note').hidden = !!c.plus; $('#css-box').hidden = !c.plus;
+  const pn = $('#plus-note'), cb = $('#css-box');
+  if (pn) pn.hidden = !!c.plus; if (cb) cb.hidden = !c.plus;
   applyTheme($('#preview-wrap'), c);
   $('#preview').innerHTML = renderProfile(c, { preview: true });
   clearTimeout(previewTimer); previewTimer = setTimeout(() => hydrateFiles($('#preview'), c), 500);
