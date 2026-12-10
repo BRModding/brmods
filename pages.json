@@ -45,6 +45,7 @@
       "mod",
       "verified"
     ],
-    "plus": true
+    "plus": true,
+    "css": ".pf-head h1 { color: gold; }"
   }
 ]
