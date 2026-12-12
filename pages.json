@@ -55,8 +55,8 @@
   {
     "name": "pizza",
     "display": "pizza",
-    "accent": "#b388ff",
-    "theme": "midnight",
+    "accent": "#ff7a45",
+    "theme": "ink",
     "links": [],
     "files": [],
     "roles": [
