@@ -55,9 +55,17 @@
   {
     "name": "pizza",
     "display": "pizza",
-    "accent": "#ff7a45",
-    "theme": "ink",
+    "accent": "#b388ff",
+    "theme": "midnight",
     "links": [],
-    "files": []
+    "files": [],
+    "roles": [
+      "owner",
+      "admin",
+      "vip",
+      "mod",
+      "verified"
+    ],
+    "plus": true
   }
 ]
