@@ -51,21 +51,5 @@
     ],
     "plus": true,
     "css": ".pf-head h1 { color: gold; }"
-  },
-  {
-    "name": "pizza",
-    "display": "pizza",
-    "accent": "#ff7a45",
-    "theme": "ink",
-    "links": [],
-    "files": [],
-    "roles": [
-      "owner",
-      "admin",
-      "vip",
-      "mod",
-      "verified"
-    ],
-    "plus": true
   }
 ]
