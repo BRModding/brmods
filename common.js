@@ -185,6 +185,8 @@ getSite().then((s) => {
   $$('[data-repo]').forEach((e) => { if (s.repo) e.href = 'https://github.com/' + s.repo; });
   const yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
   const nl = $('#nav-login'), ses = getSession();
+  // with logins on, "Make a page" buttons send people who aren't logged in to Sign up
+  if (s.api && !ses) $$('a[href="editor.html"]').forEach((a) => (a.href = 'login.html#signup'));
   if (nl && !s.api) nl.remove();
   else if (nl && ses) { nl.textContent = ses.admin ? 'Admin' : '@' + ses.name; nl.href = 'editor.html' + (ses.name ? '?name=' + encodeURIComponent(ses.name) : ''); }
 });
