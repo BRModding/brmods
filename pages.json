@@ -67,5 +67,13 @@
       "verified"
     ],
     "plus": true
+  },
+  {
+    "name": "brmods.lol",
+    "display": "brmods.lol",
+    "accent": "#ff7a45",
+    "theme": "ink",
+    "links": [],
+    "files": []
   }
 ]
