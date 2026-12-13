@@ -181,7 +181,7 @@ document.addEventListener('error', (e) => {
 // site name, footer year, discord link
 getSite().then((s) => {
   $$('[data-site]').forEach((e) => (e.textContent = s.name));
-  $$('[data-discord]').forEach((e) => { if (s.discord) e.href = s.discord; else e.remove(); });
+  $$('[data-discord]').forEach((e) => { if (s.discord) e.href = s.discord; else if (e.getAttribute('href') === '#') e.remove(); });
   $$('[data-repo]').forEach((e) => { if (s.repo) e.href = 'https://github.com/' + s.repo; });
   const yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
   const nl = $('#nav-login'), ses = getSession();
