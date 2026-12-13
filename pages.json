@@ -71,6 +71,7 @@
   {
     "name": "brmods.lol",
     "display": "brmods.lol",
+    "avatar": "https://brmods.lol/assets/brmods-logo.png",
     "accent": "#7bdff2",
     "theme": "midnight",
     "links": [],
@@ -82,7 +83,6 @@
       "mod",
       "verified"
     ],
-    "plus": true,
-    "avatar": "https://brmods.lol/assets/brmods-logo.png"
+    "plus": true
   }
 ]
