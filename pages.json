@@ -71,10 +71,17 @@
   {
     "name": "brmods.lol",
     "display": "brmods.lol",
-    "accent": "#ff7a45",
-    "theme": "ink",
+    "accent": "#7bdff2",
+    "theme": "midnight",
     "links": [],
     "files": [],
-    "avatar": "https://brmods.lol/assets/brmods-logo.png"
+    "roles": [
+      "owner",
+      "admin",
+      "vip",
+      "mod",
+      "verified"
+    ],
+    "plus": true
   }
 ]
