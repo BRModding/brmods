@@ -92,5 +92,13 @@
       "verified"
     ],
     "plus": true
+  },
+  {
+    "name": "Shivamsingh",
+    "display": "Shivamsingh",
+    "accent": "#ff7a45",
+    "theme": "ink",
+    "links": [],
+    "files": []
   }
 ]
