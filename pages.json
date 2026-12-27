@@ -100,5 +100,13 @@
     "theme": "ink",
     "links": [],
     "files": []
+  },
+  {
+    "name": "yes",
+    "display": "yes",
+    "accent": "#ff7a45",
+    "theme": "ink",
+    "links": [],
+    "files": []
   }
 ]
